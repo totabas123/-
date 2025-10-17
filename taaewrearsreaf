@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИТ-тест для КГУ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #003366;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .university {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-menu li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu li a:hover, .nav-menu li a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .level-select {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .level-btn {
+            padding: 15px 30px;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .level-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .level-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .question-container {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: var(--light-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .option.correct {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .option.incorrect {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .result-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: zoomIn 0.5s ease;
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .result-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--secondary-color);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .level-select {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Тест по информационным технологиям</div>
+            <div class="university">Костромской государственный университет</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#" class="active" data-section="home">Главная</a></li>
+                <li><a href="#" data-section="test">Тестирование</a></li>
+                <li><a href="#" data-section="about">О проекте</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Главная страница -->
+        <section id="home" class="section active">
+            <h2>Добро пожаловать на тест по ИТ!</h2>
+            <p>Этот тест предназначен для студентов первого курса Костромского государственного университета, изучающих информационные технологии.</p>
+            <p>Тест содержит три уровня сложности:</p>
+            <ul style="margin: 20px 0 30px 30px;">
+                <li><strong>Начальный:</strong> базовые понятия ИТ</li>
+                <li><strong>Средний:</strong> основы программирования и аппаратного обеспечения</li>
+                <li><strong>Продвинутый:</strong> сложные концепции и алгоритмы</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showSection('test')">Начать тестирование</button>
+        </section>
+        
+        <!-- Страница тестирования -->
+        <section id="test" class="section">
+            <div id="level-select">
+                <h2 style="text-align: center; margin-bottom: 20px;">Выберите уровень сложности</h2>
+                <div class="level-select">
+                    <button class="level-btn" data-level="beginner">Начальный</button>
+                    <button class="level-btn" data-level="intermediate">Средний</button>
+                    <button class="level-btn" data-level="advanced">Продвинутый</button>
+                </div>
+            </div>
+            
+            <div id="quiz-container" class="hidden">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <div id="question-container" class="question-container">
+                    <div class="question" id="question-text"></div>
+                    <div class="options" id="options-container"></div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-secondary" id="prev-btn">Назад</button>
+                    <button class="btn btn-primary" id="next-btn">Далее</button>
+                </div>
+            </div>
+            
+            <div id="result-container" class="result-container hidden">
+                <h2 class="result-title">Результаты тестирования</h2>
+                <div class="score" id="final-score"></div>
+                <p id="result-message"></p>
+                <div id="detailed-results" style="margin-top: 30px; text-align: left;"></div>
+                <button class="btn btn-primary" style="margin-top: 30px;" onclick="restartQuiz()">Пройти тест снова</button>
+            </div>
+        </section>
+        
+        <!-- Страница "О проекте" -->
+        <section id="about" class="section">
+            <h2>О проекте</h2>
+            <p>Этот тест разработан для студентов первого курса Костромского государственного университета в рамках изучения дисциплины "Информационные технологии".</p>
+            <p>Цель проекта - помочь студентам проверить свои знания и подготовиться к экзаменам.</p>
+            <p>Тест содержит вопросы различного уровня сложности, охватывающие основные темы курса:</p>
+            <ul style="margin: 20px 0 30px 30px;">
+                <li>Основы информационных технологий</li>
+                <li>Аппаратное обеспечение компьютеров</li>
+                <li>Программное обеспечение</li>
+                <li>Основы программирования</li>
+                <li>Сетевые технологии</li>
+	   <p>VLADISLAV RAZUMOV LOSHARAAA".</p>
+            </ul>
+            <button class="btn btn-primary" onclick="showSection('home')">Вернуться на главную</button>
+        </section>
+    </div>
+    
+    <script>
+        // Данные теста
+        const quizData = {
+            beginner: [
+                {
+                    question: "Что означает аббревиатура 'ИТ'?",
+                    options: [
+                        "Информационные технологии",
+                        "Интернет-трансляция",
+                        "Информационный терминал",
+                        "Инженерная техника"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Как называется устройство для ввода информации в компьютер?",
+                    options: [
+                        "Монитор",
+                        "Клавиатура",
+                        "Принтер",
+                        "Колонки"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое операционная система?",
+                    options: [
+                        "Программа для работы с текстами",
+                        "Программа для просмотра фильмов",
+                        "Программное обеспечение, управляющее компьютером",
+                        "Устройство хранения информации"
+                    ],
+                    answer: 2  
+                },
+                {
+                    question: "Как называется минимальная единица информации?",
+                    options: [
+                        "Байт",
+                        "Бит",
+                        "Килобайт",
+                        "Мегабайт"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое браузер?",
+                    options: [
+                        "Программа для работы с электронной почтой",
+                        "Программа для просмотра веб-страниц",
+                        "Антивирусная программа",
+                        "Графический редактор"
+                    ],
+                    answer: 1
+                }
+            ],
+            intermediate: [
+                {
+                    question: "Какой язык программирования считается базовым для изучения в большинстве вузов?",
+                    options: [
+                        "Python",
+                        "C++",
+                        "Java",
+                        "Pascal"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Что такое алгоритм?",
+                    options: [
+                        "Язык программирования",
+                        "Последовательность действий для решения задачи",
+                        "Тип данных в программировании",
+                        "Устройство компьютера"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое ОЗУ?",
+                    options: [
+                        "Оперативное запоминающее устройство",
+                        "Оптическое защитное устройство",
+                        "Основное загрузочное устройство",
+                        "Операционная система"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Какой протокол используется для передачи веб-страниц?",
+                    options: [
+                        "FTP",
+                        "HTTP",
+                        "SMTP",
+                        "TCP"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое SQL?",
+                    options: [
+                        "Язык программирования",
+                        "Язык разметки",
+                        "Язык запросов к базам данных",
+                        "Операционная система"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Как называется процесс поиска и исправления ошибок в программе?",
+                    options: [
+                        "Компиляция",
+                        "Тестирование",
+                        "Отладка",
+                        "Оптимизация"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Что такое IP-адрес?",
+                    options: [
+                        "Адрес электронной почты",
+                        "Уникальный идентификатор устройства в сети",
+                        "Номер телефона",
+                        "Домашний адрес"
+                    ],
+                    answer: 1
+                }
+            ],
+            advanced: [
+                {
+                    question: "Что такое ООП?",
+                    options: [
+                        "Объектно-ориентированное программирование",
+                        "Операционная система",
+                        "Объектно-ориентированный процесс",
+                        "Основные операции программирования"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Как называется алгоритм сортировки со сложностью O(n log n)?",
+                    options: [
+                        "Пузырьковая сортировка",
+                        "Быстрая сортировка",
+                        "Сортировка вставками",
+                        "Сортировка выбором"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое рекурсия?",
+                    options: [
+                        "Процесс компиляции программы",
+                        "Вызов функции самой себя",
+                        "Оптимизация кода",
+                        "Обработка исключений"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Какой принцип SOLID означает, что класс должен иметь только одну причину для изменения?",
+                    options: [
+                        "Принцип открытости/закрытости",
+                        "Принцип подстановки Лисков",
+                        "Принцип единственной ответственности",
+                        "Принцип разделения интерфейсов"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Что такое полиморфизм?",
+                    options: [
+                        "Способность объекта изменять свою форму",
+                        "Возможность использовать один интерфейс для различных типов данных",
+                        "Процесс наследования свойств",
+                        "Метод кэширования данных"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Как называется структура данных LIFO?",
+                    options: [
+                        "Очередь",
+                        "Стек",
+                        "Связный список",
+                        "Дерево"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Что такое паттерн проектирования Singleton?",
+                    options: [
+                        "Паттерн, обеспечивающий создание только одного экземпляра класса",
+                        "Паттерн для создания множества объектов",
+                        "Паттерн для работы с базами данных",
+                        "Паттерн для обработки исключений"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Какой алгоритм используется для поиска кратчайшего пути в графе?",
+                    options: [
+                        "Алгоритм Дейкстры",
+                        "Алгоритм Крускала",
+                        "Алгоритм Прима",
+                        "Алгоритм Флойда"
+                    ],
+                    answer: 0
+                }
+            ]
+        };
+        
+        // Переменные состояния
+        let currentLevel = '';
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        
+        // DOM элементы
+        const levelSelectDiv = document.getElementById('level-select');
+        const quizContainer = document.getElementById('quiz-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const resultContainer = document.getElementById('result-container');
+        const finalScore = document.getElementById('final-score');
+        const resultMessage = document.getElementById('result-message');
+        const detailedResults = document.getElementById('detailed-results');
+        
+        // Навигация по меню
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Обновляем активную ссылку в меню
+            document.querySelectorAll('.nav-menu li a').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.section === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Инициализация теста
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentLevel = this.dataset.level;
+                currentQuestion = 0;
+                score = 0;
+                userAnswers = [];
+                
+                levelSelectDiv.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                resultContainer.classList.add('hidden');
+                
+                loadQuestion();
+                
+                // Делаем кнопку активной
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Загрузка вопроса
+        function loadQuestion() {
+            const question = quizData[currentLevel][currentQuestion];
+            questionText.textContent = `${currentQuestion + 1}. ${question.question}`;
+            
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                optionElement.addEventListener('click', selectOption);
+                
+                // Помечаем выбранный ранее ответ
+                if (userAnswers[currentQuestion] !== undefined && userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Обновляем прогресс  
+            progressBar.style.width = `${(currentQuestion / quizData[currentLevel].length) * 100}%`;
+            
+            // Обновляем кнопки
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData[currentLevel].length - 1 ? 'Завершить' : 'Далее';
+        }
+        
+        // Выбор варианта ответа
+        function selectOption() {
+            const selectedIndex = parseInt(this.dataset.index);
+            
+            // Снимаем выделение с других вариантов
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный вариант
+            this.classList.add('selected');
+            
+            // Сохраняем ответ пользователя
+            userAnswers[currentQuestion] = selectedIndex;
+        }
+        
+        // Переход к предыдущему вопросу
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+        
+        // Переход к следующему вопросу или завершение теста
+        nextBtn.addEventListener('click', () => {
+            // Проверяем, выбран ли ответ
+            if (userAnswers[currentQuestion] === undefined) {
+                alert('Пожалуйста, выберите ответ!');
+                return;
+            }
+            
+            // Если это последний вопрос - показываем результаты
+            if (currentQuestion === quizData[currentLevel].length - 1) {
+                showResults();
+                return;
+            }
+            
+            // Иначе переходим к следующему вопросу
+            currentQuestion++;
+            loadQuestion();
+        });
+        
+        // Показ результатов
+        function showResults() {
+            // Вычисляем результат
+            score = 0;
+            quizData[currentLevel].forEach((question, index) => {
+                if (userAnswers[index] === question.answer) {
+                    score++;
+                }
+            });
+            
+            // Показываем результат
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            
+            finalScore.textContent = `${score}/${quizData[currentLevel].length}`;
+            
+            // Формируем сообщение в зависимости от результата
+            const percentage = (score / quizData[currentLevel].length) * 100;
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = 'Отличный результат! Вы хорошо разбираетесь в теме.';
+            } else if (percentage >= 60) {
+                message = 'Хороший результат! Есть что улучшить, но основы вы знаете.';
+            } else if (percentage >= 40) {
+                message = 'Удовлетворительный результат. Рекомендуем повторить материал.';
+            } else {
+                message = 'Плохой результат. Необходимо серьезно изучить тему.';
+            }
+            
+            resultMessage.textContent = message;
+            
+            // Показываем детальные результаты
+            detailedResults.innerHTML = '<h3>Подробные результаты:</h3>';
+            quizData[currentLevel].forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.style.marginBottom = '15px';
+                questionDiv.style.padding = '10px';
+                questionDiv.style.backgroundColor = userAnswers[index] === question.answer ? '#d4edda' : '#f8d7da';
+                questionDiv.style.borderRadius = '5px';
+                
+                questionDiv.innerHTML = `
+                    <p><strong>Вопрос ${index + 1}:</strong> ${question.question}</p>
+                    <p><strong>Ваш ответ:</strong> ${question.options[userAnswers[index]]}</p>
+                    <p><strong>Правильный ответ:</strong> ${question.options[question.answer]}</p>
+                `;
+                
+                detailedResults.appendChild(questionDiv);
+            });
+        }
+        
+        // Перезапуск теста
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            
+            resultContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            
+            loadQuestion();
+        }
+        
+        // Инициализация навигации  
+        document.querySelectorAll('.nav-menu li a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection(this.dataset.section);
+            });
+        });
+    </script>
+</body>
+</html>
